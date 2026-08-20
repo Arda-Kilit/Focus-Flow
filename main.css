@@ -1,0 +1,43 @@
+/* ============================================
+   FOCUS FLOW PREMIUM - MAIN STYLESHEET
+   Tüm CSS modüllerinin birleştirilmiş hali
+   ============================================ */
+
+/* Core - Temel Değişkenler ve Reset */
+@import "./core/variables.css";
+@import "./core/reset.css";
+@import "./core/themes.css";
+
+/* Layout - Sayfa düzeni bileşenleri */
+@import "./layouts/grid.css";
+@import "./layouts/header.css";
+@import "./layouts/footer.css";
+@import "./layouts/sidebar.css";
+
+/* Components - Tekrar kullanılabilir bileşenler */
+@import "./components/buttons.css";
+@import "./components/cards.css";
+@import "./components/forms.css";
+@import "./components/modals.css";
+@import "./components/toast.css";
+@import "./components/badges.css";
+@import "./components/avatar.css";
+@import "./components/dropdown.css";
+@import "./components/tabs.css";
+@import "./components/progress.css";
+
+/* Utilities - Yardımcı sınıflar */
+@import "./utilities/animations.css";
+@import "./utilities/spacing.css";
+@import "./utilities/typography.css";
+@import "./utilities/colors.css";
+@import "./utilities/display.css";
+
+/* Page-specific styles (isteğe bağlı) */
+@import "./pages/landing.css" layer(pages);
+@import "./pages/dashboard.css" layer(pages);
+@import "./pages/tasks.css" layer(pages);
+@import "./pages/notes.css" layer(pages);
+
+/* Responsive */
+@import "./responsive.css";

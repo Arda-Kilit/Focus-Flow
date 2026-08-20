@@ -1,0 +1,743 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="FocusFlow: görev, not, sohbet ve AI koç özellikleriyle modern üretkenlik platformu"
+    />
+    <title>FocusFlow | Productivity Command Center</title>
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Core Styles -->
+    <link rel="stylesheet" href="src/css/core.css" />
+    <link rel="stylesheet" href="src/css/components.css" />
+    <link rel="stylesheet" href="src/css/animations.css" />
+    <link rel="stylesheet" href="src/css/themes.css" />
+    <link rel="stylesheet" href="src/css/pages.css" />
+    <link rel="stylesheet" href="src/css/pages-premium.css" />
+    <link rel="stylesheet" href="src/css/styles.css" />
+  </head>
+  <body>
+    <!-- Background Elements -->
+    <div class="bg-grid" aria-hidden="true"></div>
+    <div class="bg-glow glow-a" aria-hidden="true"></div>
+    <div class="bg-glow glow-b" aria-hidden="true"></div>
+    <div class="bg-glow glow-c" aria-hidden="true"></div>
+
+    <!-- Skip to content for accessibility -->
+    <a href="#main-content" class="skip-to-content">Ana içeriğe atla</a>
+
+    <!-- Header -->
+    <header class="site-header">
+      <div class="container header-shell glass reveal">
+        <a class="brand" href="#" data-route="landing" id="brandLink">
+          <span class="brand-mark">FF</span>
+          <span class="brand-copy">
+            <strong>FocusFlow</strong>
+            <small>Productivity Command Center</small>
+          </span>
+        </a>
+
+        <nav class="main-nav" aria-label="Ana menü">
+          <button class="nav-btn is-active" data-route="landing">
+            Anasayfa
+          </button>
+          <button class="nav-btn" data-route="dashboard">Dashboard</button>
+          <button class="nav-btn" data-route="tasks">Görevler</button>
+          <button class="nav-btn" data-route="notes">Notlar</button>
+          <button class="nav-btn" data-route="chat">Sohbet</button>
+          <button class="nav-btn" data-route="ai">AI Modu</button>
+          <button class="nav-btn" data-route="settings">Ayarlar</button>
+        </nav>
+
+        <div class="header-actions">
+          <button
+            class="icon-btn"
+            id="themeToggleBtn"
+            aria-label="Tema değiştir"
+          >
+            ◐
+          </button>
+          <button class="btn btn-ghost" id="authSwitchBtn">Giriş</button>
+          <button class="btn btn-primary" id="ctaStartBtn">Başla</button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main id="main-content" class="container">
+      <!-- Landing Section -->
+      <section class="landing-section reveal" id="landingSection">
+        <div class="landing-copy">
+          <p class="eyebrow">FocusFlow 2026</p>
+          <h1>
+            Görev, not, ekip sohbeti ve AI
+            <span>tek akışta birleşiyor.</span>
+          </h1>
+          <p class="lede">
+            FocusFlow ile takım ve kişisel üretkenlik tek bir profesyonel
+            panelde buluşur. Kayıt ol, sistemi kişiselleştir ve her günü net bir
+            planla yönet.
+          </p>
+          <div class="landing-actions">
+            <button class="btn btn-primary" id="openRegisterBtn">
+              Ücretsiz Kayıt Ol
+            </button>
+            <button class="btn btn-outline" id="openLoginBtn">Giriş Yap</button>
+          </div>
+          <div class="landing-stats">
+            <article>
+              <strong id="heroTaskCount">0</strong>
+              <span>Toplam görev</span>
+            </article>
+            <article>
+              <strong id="heroCompletionRate">0%</strong>
+              <span>Tamamlama oranı</span>
+            </article>
+            <article>
+              <strong id="heroDate">--</strong>
+              <span>Bugünün tarihi</span>
+            </article>
+          </div>
+        </div>
+
+        <aside class="landing-card glass reveal">
+          <h2>Canlı Önizleme</h2>
+          <ul id="landingPreviewList" class="preview-list">
+            <li>Plan yükleniyor...</li>
+            <li>Görev öncelikleri hazırlanıyor...</li>
+            <li>AI önerileri analiz ediliyor...</li>
+          </ul>
+          <div class="progress-shell" role="img" aria-label="Tamamlama oranı">
+            <div class="progress-bar" id="landingProgress"></div>
+          </div>
+          <small id="landingProgressText">0% tamamlandı</small>
+        </aside>
+      </section>
+
+      <!-- Features Section -->
+      <section class="feature-grid reveal" id="featureSection">
+        <article class="feature-card glass">
+          <h3>Profesyonel Hesap Sistemi</h3>
+          <p>
+            Güvenli giriş/kayıt, kişiselleştirilebilir profil ve oturum
+            yönetimi.
+          </p>
+        </article>
+        <article class="feature-card glass">
+          <h3>Takım Sohbeti</h3>
+          <p>Diğer kullanıcılarla aynı odada konuş, hızlı koordinasyon kur.</p>
+        </article>
+        <article class="feature-card glass">
+          <h3>AI Koç</h3>
+          <p>
+            Not ve görevlerinden bağlamsal öneri al, günlük planını optimize et.
+          </p>
+        </article>
+      </section>
+
+      <!-- Auth Portal -->
+      <section class="auth-portal hidden" id="authPortal">
+        <div class="auth-shell glass reveal">
+          <div class="auth-copy">
+            <p class="eyebrow">Hesap Portalı</p>
+            <h2 id="authTitle">FocusFlow Giriş</h2>
+            <p>Hesabına giriş yap veya yeni hesap açarak paneli aktif et.</p>
+            <div class="auth-tabs">
+              <button class="tab-btn is-active" data-auth-tab="login">
+                Giriş
+              </button>
+              <button class="tab-btn" data-auth-tab="register">Kayıt</button>
+            </div>
+          </div>
+
+          <div class="auth-forms">
+            <form id="loginForm" class="auth-form">
+              <label>
+                E-posta
+                <input
+                  type="email"
+                  name="email"
+                  required
+                  placeholder="ornek@mail.com"
+                />
+              </label>
+              <label>
+                Şifre
+                <input
+                  type="password"
+                  name="password"
+                  required
+                  minlength="8"
+                  placeholder="En az 8 karakter"
+                />
+              </label>
+              <button class="btn btn-primary btn-block" type="submit">
+                Giriş Yap
+              </button>
+            </form>
+
+            <form id="registerForm" class="auth-form hidden">
+              <label>
+                Ad Soyad
+                <input
+                  type="text"
+                  name="name"
+                  required
+                  minlength="2"
+                  placeholder="Ad Soyad"
+                />
+              </label>
+              <label>
+                E-posta
+                <input
+                  type="email"
+                  name="email"
+                  required
+                  placeholder="ornek@mail.com"
+                />
+              </label>
+              <label>
+                Şifre
+                <input
+                  type="password"
+                  name="password"
+                  required
+                  minlength="8"
+                  placeholder="Harf + rakam içeren şifre"
+                />
+              </label>
+              <button class="btn btn-primary btn-block" type="submit">
+                Hesap Oluştur
+              </button>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      <!-- Workspace Section -->
+      <section
+        class="workspace hidden"
+        id="workspaceSection"
+        aria-live="polite"
+      >
+        <aside class="workspace-sidebar glass reveal">
+          <div class="user-card">
+            <div class="avatar" id="sidebarAvatar">FF</div>
+            <div>
+              <p class="label">Aktif kullanıcı</p>
+              <strong id="sidebarName">Misafir</strong>
+              <small id="sidebarEmail">Lütfen giriş yapın</small>
+            </div>
+          </div>
+
+          <div class="stats-grid">
+            <article>
+              <span>Açık görev</span>
+              <strong id="statOpenTasks">0</strong>
+            </article>
+            <article>
+              <span>Tamamlanan</span>
+              <strong id="statDoneTasks">0</strong>
+            </article>
+            <article>
+              <span>Not sayısı</span>
+              <strong id="statNotes">0</strong>
+            </article>
+            <article>
+              <span>Sohbet mesajı</span>
+              <strong id="statChatMessages">0</strong>
+            </article>
+          </div>
+
+          <div class="focus-timer">
+            <p class="label">Focus Timer</p>
+            <strong id="timerText">25:00</strong>
+            <div class="timer-actions">
+              <button class="btn btn-outline btn-sm" id="timerStartBtn">
+                Başlat
+              </button>
+              <button class="btn btn-ghost btn-sm" id="timerResetBtn">
+                Sıfırla
+              </button>
+            </div>
+          </div>
+
+          <div class="sidebar-actions">
+            <button class="btn btn-primary btn-block" id="quickTaskBtn">
+              + Yeni Görev
+            </button>
+            <button class="btn btn-outline btn-block" id="quickNoteBtn">
+              + Yeni Not
+            </button>
+            <button class="btn btn-outline btn-block" id="goChatBtn">
+              Sohbete Git
+            </button>
+          </div>
+        </aside>
+
+        <div class="workspace-main">
+          <!-- Dashboard Panel -->
+          <section class="panel" data-panel="dashboard" id="panelDashboard">
+            <header class="panel-header">
+              <div>
+                <p class="eyebrow">Dashboard</p>
+                <h2>Operasyon Merkezi</h2>
+              </div>
+              <button class="btn btn-outline btn-sm" id="refreshAllBtn">
+                Yenile
+              </button>
+            </header>
+
+            <div class="kpi-grid">
+              <article class="kpi-card glass">
+                <span>Bugün tamamlanan</span>
+                <strong id="kpiCompletion">0%</strong>
+              </article>
+              <article class="kpi-card glass">
+                <span>Yüksek öncelik</span>
+                <strong id="kpiHighPriority">0</strong>
+              </article>
+              <article class="kpi-card glass">
+                <span>Haftalık seri</span>
+                <strong id="kpiStreak">0 gün</strong>
+              </article>
+              <article class="kpi-card glass">
+                <span>Aktif kullanıcılar</span>
+                <strong id="kpiActiveUsers">0</strong>
+              </article>
+            </div>
+
+            <div class="dashboard-grid">
+              <article class="glass sub-panel">
+                <header class="sub-panel-head">
+                  <h3>Sıradaki Görevler</h3>
+                  <button class="tiny-btn" id="dashAddTaskBtn">+ Ekle</button>
+                </header>
+                <ul class="stack-list" id="upcomingTaskList"></ul>
+              </article>
+
+              <article class="glass sub-panel">
+                <header class="sub-panel-head">
+                  <h3>Son Notlar</h3>
+                  <button class="tiny-btn" id="dashAddNoteBtn">+ Ekle</button>
+                </header>
+                <ul class="stack-list" id="latestNoteList"></ul>
+              </article>
+            </div>
+          </section>
+
+          <!-- Tasks Panel -->
+          <section class="panel hidden" data-panel="tasks" id="panelTasks">
+            <header class="panel-header">
+              <div>
+                <p class="eyebrow">Task Board</p>
+                <h2>Görev Yönetimi</h2>
+              </div>
+              <button class="btn btn-primary btn-sm" id="newTaskBtn">
+                + Görev Ekle
+              </button>
+            </header>
+
+            <div class="toolbar-row">
+              <div class="chip-row">
+                <button class="chip is-active" data-task-filter="all">
+                  Tümü
+                </button>
+                <button class="chip" data-task-filter="today">Bugün</button>
+                <button class="chip" data-task-filter="high">Yüksek</button>
+                <button class="chip" data-task-filter="done">Tamamlanan</button>
+              </div>
+            </div>
+
+            <ul class="task-list" id="taskList"></ul>
+          </section>
+
+          <!-- Notes Panel -->
+          <section class="panel hidden" data-panel="notes" id="panelNotes">
+            <header class="panel-header">
+              <div>
+                <p class="eyebrow">Notes Space</p>
+                <h2>Not Merkezi</h2>
+              </div>
+              <button class="btn btn-primary btn-sm" id="newNoteBtn">
+                + Not Ekle
+              </button>
+            </header>
+
+            <div class="toolbar-row">
+              <input
+                id="noteSearchInput"
+                class="search-input"
+                type="search"
+                placeholder="Notlarda ara..."
+                aria-label="Notlarda ara"
+              />
+            </div>
+
+            <div class="note-grid" id="noteGrid"></div>
+          </section>
+
+          <!-- Chat Panel -->
+          <section class="panel hidden" data-panel="chat" id="panelChat">
+            <header class="panel-header">
+              <div>
+                <p class="eyebrow">Team Chat</p>
+                <h2>Kullanıcı Sohbeti</h2>
+              </div>
+              <button class="btn btn-outline btn-sm" id="refreshChatBtn">
+                Sohbeti Yenile
+              </button>
+            </header>
+
+            <div class="chat-layout">
+              <aside class="glass chat-users">
+                <h3>Aktif Kullanıcılar</h3>
+                <ul id="chatUsersList" class="chat-user-list"></ul>
+              </aside>
+
+              <div class="glass chat-main">
+                <div class="chat-log" id="chatLog"></div>
+                <form id="chatForm" class="chat-form">
+                  <input
+                    id="chatInput"
+                    name="message"
+                    type="text"
+                    required
+                    maxlength="1200"
+                    placeholder="Mesajını yaz..."
+                  />
+                  <button class="btn btn-primary" type="submit">Gönder</button>
+                </form>
+              </div>
+            </div>
+          </section>
+
+          <!-- AI Panel -->
+          <section class="panel hidden" data-panel="ai" id="panelAi">
+            <header class="panel-header">
+              <div>
+                <p class="eyebrow">AI Mode</p>
+                <h2>Görev ve Not Koçu</h2>
+              </div>
+              <button class="btn btn-outline btn-sm" id="clearAiBtn">
+                Yeni Konuşma
+              </button>
+            </header>
+
+            <div class="ai-quick-prompts" id="aiQuickPrompts">
+              <button
+                class="chip"
+                data-ai-prompt="Bugün için net bir çalışma planı çıkar."
+              >
+                Bugün plan çıkar
+              </button>
+              <button
+                class="chip"
+                data-ai-prompt="Görevlerime göre öncelik sırası öner."
+              >
+                Öncelik öner
+              </button>
+              <button
+                class="chip"
+                data-ai-prompt="Notlarıma göre bir haftalık aksiyon listesi üret."
+              >
+                Haftalık aksiyon
+              </button>
+            </div>
+
+            <div class="ai-chat-shell glass">
+              <div class="ai-log" id="aiLog"></div>
+              <form id="aiForm" class="chat-form">
+                <input
+                  id="aiInput"
+                  name="message"
+                  type="text"
+                  required
+                  maxlength="1500"
+                  placeholder="AI koça görev ve notlarınla ilgili bir soru sor..."
+                />
+                <button class="btn btn-primary" type="submit">Sor</button>
+              </form>
+            </div>
+          </section>
+
+          <!-- Settings Panel -->
+          <section
+            class="panel hidden"
+            data-panel="settings"
+            id="panelSettings"
+          >
+            <header class="panel-header">
+              <div>
+                <p class="eyebrow">Settings</p>
+                <h2>Profil ve Tercihler</h2>
+              </div>
+            </header>
+
+            <div class="settings-layout">
+              <article class="glass sub-panel">
+                <h3>Profil Bilgileri</h3>
+                <form id="profileForm" class="stack-form">
+                  <div class="form-row">
+                    <label>
+                      Ad Soyad
+                      <input name="name" type="text" maxlength="80" />
+                    </label>
+                    <label>
+                      Görünen ad
+                      <input name="displayName" type="text" maxlength="80" />
+                    </label>
+                  </div>
+
+                  <div class="form-row">
+                    <label>
+                      Meslek
+                      <input name="occupation" type="text" maxlength="80" />
+                    </label>
+                    <label>
+                      Konum
+                      <input name="location" type="text" maxlength="120" />
+                    </label>
+                  </div>
+
+                  <div class="form-row">
+                    <label>
+                      Avatar Harfi/Emoji
+                      <input
+                        name="avatar"
+                        type="text"
+                        maxlength="6"
+                        placeholder="A"
+                      />
+                    </label>
+                    <label>
+                      Dashboard Widget
+                      <select name="dashWidget">
+                        <option value="tasks">Görevler</option>
+                        <option value="notes">Notlar</option>
+                        <option value="chat">Sohbet</option>
+                      </select>
+                    </label>
+                  </div>
+
+                  <label>
+                    Bio
+                    <textarea
+                      name="bio"
+                      rows="3"
+                      maxlength="500"
+                      placeholder="Kısa tanım..."
+                    ></textarea>
+                  </label>
+
+                  <label>
+                    İlgi Alanları
+                    <textarea
+                      name="interests"
+                      rows="2"
+                      maxlength="500"
+                      placeholder="Ürün, kod, tasarım..."
+                    ></textarea>
+                  </label>
+
+                  <div class="form-row">
+                    <label>
+                      Kısa hedef
+                      <input name="goalsShort" type="text" maxlength="350" />
+                    </label>
+                    <label>
+                      Motivasyon
+                      <input name="motivation" type="text" maxlength="350" />
+                    </label>
+                  </div>
+
+                  <button class="btn btn-primary" type="submit">
+                    Profili Kaydet
+                  </button>
+                </form>
+              </article>
+
+              <article class="glass sub-panel">
+                <h3>Uygulama Tercihleri</h3>
+
+                <div class="setting-row">
+                  <span>Tema</span>
+                  <select id="themeSelect">
+                    <option value="light">Açık</option>
+                    <option value="dark">Koyu</option>
+                    <option value="system">Sistem</option>
+                  </select>
+                </div>
+
+                <div class="setting-row">
+                  <span>Renk Paleti</span>
+                  <div class="palette-list" id="paletteList">
+                    <button class="palette is-active" data-palette="lagoon">
+                      Lagoon
+                    </button>
+                    <button class="palette" data-palette="ember">Ember</button>
+                    <button class="palette" data-palette="mint">Mint</button>
+                    <button class="palette" data-palette="storm">Storm</button>
+                    <button class="palette" data-palette="sunset">
+                      Sunset
+                    </button>
+                  </div>
+                </div>
+
+                <label class="switch-row">
+                  <input type="checkbox" id="focusTipsToggle" />
+                  <span>Odak ipuçları</span>
+                </label>
+                <label class="switch-row">
+                  <input type="checkbox" id="emailNotifyToggle" />
+                  <span>E-posta bildirimi</span>
+                </label>
+                <label class="switch-row">
+                  <input type="checkbox" id="weeklyDigestToggle" />
+                  <span>Haftalık özet</span>
+                </label>
+                <label class="switch-row">
+                  <input type="checkbox" id="chatSoundToggle" />
+                  <span>Sohbet sesi</span>
+                </label>
+                <label class="switch-row">
+                  <input type="checkbox" id="reduceMotionToggle" />
+                  <span>Azaltılmış hareket</span>
+                </label>
+
+                <div class="settings-actions">
+                  <button class="btn btn-outline" id="logoutBtn" type="button">
+                    Çıkış Yap
+                  </button>
+                </div>
+              </article>
+            </div>
+          </section>
+        </div>
+      </section>
+    </main>
+
+    <!-- Modals -->
+    <div
+      class="modal hidden"
+      id="taskModal"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="taskModalTitle"
+    >
+      <div class="modal-backdrop" data-close-modal="taskModal"></div>
+      <div class="modal-panel glass">
+        <button class="modal-close" type="button" data-close-modal="taskModal">
+          ×
+        </button>
+        <h3 id="taskModalTitle">Yeni Görev</h3>
+        <form id="taskForm" class="stack-form">
+          <input type="hidden" name="id" />
+          <label>
+            Başlık
+            <input type="text" name="title" required maxlength="140" />
+          </label>
+          <label>
+            Açıklama
+            <textarea name="description" rows="4" maxlength="2000"></textarea>
+          </label>
+          <div class="form-row">
+            <label>
+              Tarih
+              <input type="date" name="dueDate" />
+            </label>
+            <label>
+              Öncelik
+              <select name="priority">
+                <option value="low">Düşük</option>
+                <option value="medium" selected>Orta</option>
+                <option value="high">Yüksek</option>
+              </select>
+            </label>
+          </div>
+          <div class="form-actions">
+            <button
+              class="btn btn-outline"
+              type="button"
+              data-close-modal="taskModal"
+            >
+              İptal
+            </button>
+            <button class="btn btn-primary" type="submit">Kaydet</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <div
+      class="modal hidden"
+      id="noteModal"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="noteModalTitle"
+    >
+      <div class="modal-backdrop" data-close-modal="noteModal"></div>
+      <div class="modal-panel glass">
+        <button class="modal-close" type="button" data-close-modal="noteModal">
+          ×
+        </button>
+        <h3 id="noteModalTitle">Yeni Not</h3>
+        <form id="noteForm" class="stack-form">
+          <input type="hidden" name="id" />
+          <label>
+            Başlık
+            <input type="text" name="title" required maxlength="120" />
+          </label>
+          <label>
+            Kategori
+            <input
+              type="text"
+              name="category"
+              maxlength="50"
+              placeholder="Genel"
+            />
+          </label>
+          <label>
+            İçerik
+            <textarea name="body" rows="6" maxlength="8000"></textarea>
+          </label>
+          <label class="switch-row inline-switch">
+            <input type="checkbox" name="isPinned" />
+            <span>Sabitle</span>
+          </label>
+          <div class="form-actions">
+            <button
+              class="btn btn-outline"
+              type="button"
+              data-close-modal="noteModal"
+            >
+              İptal
+            </button>
+            <button class="btn btn-primary" type="submit">Kaydet</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- Toast Container -->
+    <div
+      class="toast-stack"
+      id="toastStack"
+      aria-live="polite"
+      aria-atomic="false"
+    ></div>
+
+    <!-- Main Application Script -->
+    <script src="src/js/main.js"></script>
+  </body>
+</html>
